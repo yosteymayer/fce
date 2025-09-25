@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversario de la Facultad de Ciencias Empresariales</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #003366;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .card-container {
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            min-height: 400px;
+        }
+
+        h1 {
+            color: #003366;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .image-container {
+            padding: 20px;
+        }
+
+        .image-container img {
+            max-width: 200px;
+            width: 200%;
+            height: auto;
+        }
+
+        p {
+            color: #9c27b0;
+            font-style: italic;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            position: relative;
+            height: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-primary {
+            background-color: #003366;
+            color: white;
+            z-index: 100;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #f8bc00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #757575;
+            position: relative;
+            z-index: 500;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary.escaped {
+            position: fixed;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffcdd2;
+            color: #d81b60;
+            transform: scale(1.1);
+        }
+
+        .modal-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-title {
+            color: #003366;
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn-close {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-close:hover {
+            background-color: #ff4d94;
+        }
+
+        .celebration {
+            position: fixed;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Efecto de pulsación para el botón esquivo */
+        .btn-secondary.pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); background-color: #ffcdd2; }
+            100% { transform: scale(1); }
+        }
+
+        /* Estilos para el indicador de audio */
+        .audio-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #f8bc00;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 1001;
+            display: none;
+            animation: pulse-audio 1s infinite;
+        }
+
+        @keyframes pulse-audio {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <div class="card">
+        <h1>👉 "¿Participarás en el aniversario de la Facultad de Ciencias Empresariales?"</h1>
+        <div class="image-container">
+            <img src="logofce.png" alt="Logo de la facultad">
+        </div>
+        <p>¡Te esperamos para celebrar juntos!</p>
+        <div class="button-container" id="button-container">
+            <button id="yes-btn" class="btn btn-primary">¡Sí, por supuesto!</button>
+            <button id="no-btn" class="btn btn-secondary">No participaré</button>
+        </div>
+    </div>
+</div>
+
+<!-- Indicador de audio -->
+<div id="audio-indicator" class="audio-indicator">
+    🎵 ¡Reproduciendo música de celebración! 🎵
+</div>
+
+<div id="modal-container" class="modal-container">
+    <div class="modal">
+        <h2 class="modal-title">¡Gracias por tu compromiso! 🎉</h2>
+        <p class="modal-text">Estamos muy emocionados de contar contigo en nuestro aniversario. ¡Prepárate para una gran celebración llena de sorpresas y diversión!</p>
+         <p class="modal-text"> Fecha: del 06 al 11 de octubre</p>
+        <button id="close-modal-btn" class="btn btn-close">Cerrar</button>
+    </div>
+</div>
+
+<!-- Audio element (oculto) -->
+<audio id="celebration-audio" preload="auto">
+    <source src="fce.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const modalContainer = document.getElementById('modal-container');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const celebrationAudio = document.getElementById('celebration-audio');
+        const audioIndicator = document.getElementById('audio-indicator');
+
+        let escapeCount = 0;
+        let isMoving = false;
+        let hasEscaped = false;
+        let isAudioPlaying = false;
+
+        // Función para reproducir el audio de celebración
+        function playCelebrationAudio() {
+            try {
+                // Resetear el audio al inicio
+                celebrationAudio.currentTime = 0;
+                
+                // Reproducir el audio
+                const playPromise = celebrationAudio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        console.log('Audio iniciado correctamente');
+                        isAudioPlaying = true;
+                        
+                        // Mostrar indicador de audio
+                        audioIndicator.style.display = 'block';
+                        
+                        // Ocultar indicador cuando termine el audio
+                        celebrationAudio.addEventListener('ended', () => {
+                            audioIndicator.style.display = 'none';
+                            isAudioPlaying = false;
+                        });
+                        
+                    }).catch(error => {
+                        console.log('Error al reproducir audio:', error);
+                        console.log('El navegador requiere interacción del usuario para reproducir audio');
+                    });
+                }
+            } catch (error) {
+                console.log('Error con el audio:', error);
+            }
+        }
+
+        // Función para detener el audio si está reproduciéndose
+        function stopCelebrationAudio() {
+            if (isAudioPlaying && !celebrationAudio.paused) {
+                celebrationAudio.pause();
+                celebrationAudio.currentTime = 0;
+                audioIndicator.style.display = 'none';
+                isAudioPlaying = false;
+            }
+        }
+
+        // Función para crear efectos de celebración
+        function createCelebration() {
+            const emojis = ['🎉', '🎊', '✨', '🎈', '🎆', '🌟', '🎁', '🥳'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const celebration = document.createElement('div');
+                    celebration.className = 'celebration';
+                    celebration.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    celebration.style.left = Math.random() * window.innerWidth + 'px';
+                    celebration.style.top = Math.random() * window.innerHeight + 'px';
+                    
+                    document.body.appendChild(celebration);
+                    
+                    setTimeout(() => {
+                        if (celebration.parentNode) {
+                            celebration.remove();
+                        }
+                    }, 3000);
+                }, i * 150);
+            }
+        }
+
+        // Función para mover el botón "No" a cualquier lugar de la pantalla
+        function moveNoButton() {
+            if (isMoving) return;
+            
+            isMoving = true;
+            escapeCount++;
+            
+            if (!hasEscaped) {
+                noBtn.classList.add('escaped');
+                hasEscaped = true;
+            }
+            
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = 100;
+            const btnHeight = 35;
+            
+            const maxX = Math.max(windowWidth - btnWidth - 10, 0);
+            const maxY = Math.max(windowHeight - btnHeight - 10, 0);
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            noBtn.style.transform = 'none';
+            
+            noBtn.classList.add('pulse');
+            setTimeout(() => {
+                noBtn.classList.remove('pulse');
+                isMoving = false;
+            }, 500);
+        }
+
+        // Event listeners para el botón "Sí"
+        yesBtn.addEventListener('click', () => {
+            playCelebrationAudio();
+            createCelebration();
+            modalContainer.style.display = 'flex';
+        });
+
+        // Event listeners para el modal
+        closeModalBtn.addEventListener('click', () => {
+            modalContainer.style.display = 'none';
+            stopCelebrationAudio();
+        });
+
+        modalContainer.addEventListener('click', (e) => {
+            if (e.target === modalContainer) {
+                modalContainer.style.display = 'none';
+                stopCelebrationAudio();
+            }
+        });
+
+        // Event listeners para el botón "No"
+        noBtn.addEventListener('mouseenter', () => {
+            if (!isMoving) {
+                moveNoButton();
+            }
+        });
+
+        noBtn.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!isMoving) {
+                moveNoButton();
+            }
+            return false;
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!isMoving) {
+                moveNoButton();
+            }
+            return false;
+        });
+
+        noBtn.addEventListener('focus', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('dragstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+            return false;
+        });
+
+        // Configurar el volumen del audio (opcional)
+        celebrationAudio.volume = 0.7; // 70% del volumen máximo
+    });
+</script>
+
+</body>
+</html>
